@@ -37,7 +37,7 @@ env:
   ACR_SERVER: acrcontainerdemomolly.azurecr.io
   IMAGE_REPO: container-demo
   FULL_IMAGE: acrcontainerdemomolly.azurecr.io/container-demo:${{ github.sha }}
-  TF_VERSION: 1.9.8
+  TF_VERSION: 1.16.5
   ARM_USE_OIDC: "true"
   ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
   ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}

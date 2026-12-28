@@ -31,7 +31,7 @@ variables:
   - name: fullImage
     value: $(acrServer)/$(imageRepo):$(Build.SourceVersion)
   - name: tfVersion
-    value: 1.9.8
+    value: 1.16.5
 
 pool:
   vmImage: ubuntu-latest
