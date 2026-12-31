@@ -76,6 +76,10 @@ Each environment ships Container Apps logs to its own **Log Analytics workspace*
 
 ![The alert fired](images/firedrill-alert-fired.png)
 
+**Secret access is audited.** Each environment's Key Vault sends its `AuditEvent` logs to Log Analytics through a diagnostic setting. The query below shows two identities reading the same secret: the app's managed identity, and the Azure DevOps pipeline, which signs in with a client secret.
+
+![Key Vault audit log showing secret reads by the app and the pipeline](images/identity-kv-audit-log.png)
+
 ## The zero-secrets design
 
 **Every access is an identity with a least-privilege role.** The app's user-assigned managed identity holds exactly three rights: `AcrPull` on the registry, `Key Vault Secrets User` on its own environment's vault, `Storage Blob Data Contributor` on its own environment's storage. Nothing else, nowhere else.
@@ -128,7 +132,6 @@ Each environment ships Container Apps logs to its own **Log Analytics workspace*
 ├── outputs.tf
 ├── dev.tfvars / prod.tfvars # Environment definitions, committed on purpose
 ├── shared/main.tf           # The registry (own state, manual apply, admin disabled)
-├── docs/project-plan.md
 └── images/
 ```
 
@@ -171,4 +174,4 @@ Prod's always-warm replica ~$12/month, ACR Basic ~$5, dev scales to zero; Key Va
 
 **Follow-up tracked:** pin the pipeline's vault grant to the SP's object ID explicitly (replacing the executor-dependent `current client` reference).
 
-Full plan: [docs/project-plan.md](docs/project-plan.md)
+
