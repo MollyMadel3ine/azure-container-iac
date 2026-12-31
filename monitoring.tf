@@ -74,3 +74,16 @@ resource "azurerm_monitor_metric_alert" "http_5xx" {
 
   tags = local.tags
 }
+
+# Key Vault audit logs: who accessed the vault, what they did and when
+# AuditEvent records secret reads, so access can be queried in KQL
+resource "azurerm_monitor_diagnostic_setting" "key_vault" {
+  name                           = "diag-kv-${var.environment_name}"
+  target_resource_id             = azurerm_key_vault.this.id
+  log_analytics_workspace_id     = azurerm_log_analytics_workspace.this.id
+  log_analytics_destination_type = "Dedicated"
+
+  enabled_log {
+    category = "AuditEvent"
+  }
+}
